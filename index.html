@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人記帳小助手 - Antigravity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>個人記帳</h1>
+            <p class="subtitle">追蹤您的每一筆收支</p>
+        </header>
+
+        <section class="balance-card">
+            <div class="balance-info">
+                <span>總結餘</span>
+                <h2 id="total-balance">$0</h2>
+            </div>
+            <div class="sub-balances">
+                <div class="sub-item">
+                    <span class="label">總收入</span>
+                    <span id="total-income" class="value income-text">$0</span>
+                </div>
+                <div class="sub-item">
+                    <span class="label">總支出</span>
+                    <span id="total-expense" class="value expense-text">$0</span>
+                </div>
+            </div>
+            <div class="card-decoration"></div>
+        </section>
+
+        <section class="input-section card">
+            <div class="section-header-row">
+                <h3>新增紀錄</h3>
+                <div class="type-toggle">
+                    <button type="button" id="type-expense" class="toggle-btn active" data-type="expense">支出</button>
+                    <button type="button" id="type-income" class="toggle-btn" data-type="income">收入</button>
+                </div>
+            </div>
+            <form id="expense-form">
+                <div class="form-group">
+                    <input type="text" id="desc" placeholder="標題 (如：薪資 / 午餐)" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="number" id="amount" placeholder="金額" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="category" required>
+                            <option value="" disabled selected hidden>請選擇類別</option>
+                            <!-- 選項將由 JS 根據類型動態替換 -->
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">確認新增</button>
+            </form>
+        </section>
+
+        <section class="history-section">
+            <div class="section-header">
+                <h3>最近紀錄</h3>
+                <div class="header-actions">
+                    <button id="export-json" class="btn-text">匯出 JSON</button>
+                    <button id="import-btn" class="btn-text">匯入紀錄</button>
+                    <button id="export-excel" class="btn-text">匯出 Excel (CSV)</button>
+                    <button id="clear-all" class="btn-text">清除全部</button>
+                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                </div>
+            </div>
+            <div id="expense-list" class="expense-list">
+                <!-- 列表將由 JS 動態生成 -->
+                <div class="empty-state">尚無紀錄</div>
+            </div>
+        </section>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>
